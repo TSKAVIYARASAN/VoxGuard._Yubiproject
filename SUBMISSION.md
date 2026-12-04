@@ -100,7 +100,9 @@ Deterministic rules are explainable and testable but can miss names, addresses, 
 
 At 10× daily volume (1 million calls per day, approximately 11.6 calls per second on average), the average rate may remain manageable, but traffic bursts could increase database contention, API latency and synchronous processing delays. The next scaling steps are a durable message queue, separate audit workers, connection pooling, indexed PostgreSQL storage and horizontal application scaling. Analytics should use pre-aggregated results rather than repeatedly scanning the full call history.
 
-The Docker configuration is intended for demonstration. Production deployment additionally requires authentication, authorization, TLS, secure secret management, monitoring and larger domain-specific datasets. No production-scale performance claim is made from the current SQLite benchmarks.
+The default Docker setup is intended for local demonstration; production deployment needs authentication, authorization, secrets management, TLS, queue-based burst handling, horizontal scaling and larger real-world datasets.
+
+Public data is useful for broader SAFE examples, but PII, financial misinformation and unauthorised-commitment behaviour require carefully reviewed domain-specific labels
 
 # 8. AI Assistance Audit Log
 
