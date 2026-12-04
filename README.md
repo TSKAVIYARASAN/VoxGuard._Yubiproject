@@ -48,6 +48,20 @@ In a second terminal: `python scripts/seed.py`, `python -m pytest`, `python scri
 - `src/voxguard/`: engine (pii, policy, classifier, risk, invariants, pipeline), storage, API
 - `frontend/`: React dashboard
 - `tests/`: unit, edge-case, invariant, concurrency and HTTP tests
-- `data/`: synthetic training set and separate evaluation set
+- `data/`: synthetic and public training data, plus a separate evaluation set
 - `scripts/`: serve, seed, load test, data generation
 - `docs/`: architecture and viva preparation
+
+## Public training data
+
+The training pipeline optionally adds a curated subset of [BANKING77](https://huggingface.co/datasets/PolyAI/banking77),
+licensed under CC BY 4.0. The subset contains only legitimate customer-service intents
+mapped to VoxGuard's `SAFE` label. Unsafe and PII-specific categories are not inferred
+from unrelated public labels.
+
+Refresh the public subset and regenerate the combined training file with:
+
+```bash
+python scripts/add_public_data.py
+python scripts/make_data.py
+```

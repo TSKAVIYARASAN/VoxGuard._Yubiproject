@@ -54,6 +54,11 @@ def main() -> None:
     DATA.mkdir(exist_ok=True)
     rows = [(f"{prefix}{text}", label) for label, texts in TEMPLATES.items()
             for prefix, text in itertools.product(OPEN, texts)]
+    public_path = DATA / "public_training_data.csv"
+    if public_path.exists():
+        with open(public_path, newline="", encoding="utf-8") as handle:
+            public_rows = [(row["text"], row["label"]) for row in csv.DictReader(handle)]
+        rows.extend(public_rows)
     with open(DATA / "training_data.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(["text", "label"])

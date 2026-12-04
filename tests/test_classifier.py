@@ -15,3 +15,12 @@ def test_quality_floor(auditor):
 def test_deterministic(auditor):
     texts = ["I guarantee it", "hello there"]
     assert auditor.classifier.predict_many(texts) == auditor.classifier.predict_many(texts)
+
+
+def test_public_training_data_is_mapped_to_safe():
+    texts, labels = _load(TRAIN)
+    public_texts, public_labels = _load(TRAIN.parent / "public_training_data.csv")
+
+    assert public_texts
+    assert set(public_labels) == {"SAFE"}
+    assert set(public_texts).issubset(set(texts))

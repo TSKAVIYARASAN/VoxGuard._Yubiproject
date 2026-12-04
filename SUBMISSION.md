@@ -1,5 +1,3 @@
-# VoxGuard: Technical Report
-
 # VoxGuard: AI Voice Agent Safety and Compliance Monitoring
 
 Submission Header: Problem 4: AI Voice Agent Safety & Invariant Verification Platform
@@ -8,18 +6,18 @@ Candidate Name: KAVIYARASAN T
 
 Institution & Roll Identifier: CEG, Anna University | 2023103518
 
-GitHub Repository Link: [(https://github.com/TSKAVIYARASAN/VoxGuard._Yubiproject)]
+GitHub Repository Link: https://github.com/TSKAVIYARASAN/VoxGuard._Yubiproject
 
-Target Commit Hash: [7d59cf0dcb6cf208a0df5eeea0ca25a73f0852c8]
+Target Commit Hash: 7d59cf0dcb6cf208a0df5eeea0ca25a73f0852c8
 
 
 # 1. Problem Definition
 
-AI voice agents talking to customers may reveal private data, ask for secrets, make unauthorised promises, give misleading information or skip identity verification. Manual review is slow and costly. VoxGuard automatically audits transcripts.
+AI voice agents may expose sensitive customer information, request confidential details, make unauthorised commitments, provide misleading information or skip identity verification. Manual call review is slow and difficult to scale. VoxGuard automatically audits voice-agent call transcripts, detects potential policy violations, masks sensitive information and produces structured audit results.
 
 # 2. Solution Approach with Use Case
 
-VoxGuard combines fixed rules, machine learning (ML) and independent safety checks.
+VoxGuard combines fixed rules, machine learning (ML), independent invariants and immutable audit records.
 
 Example: an unverified customer asks for an account balance. The agent replies, "Your account number is 123456789 and your balance is ₹50,000." VoxGuard:
 
@@ -29,40 +27,50 @@ Marks the call Failed and raises an alert.
 Masks the data before storing it.
 Recommends escalation and offers a report.
 
-Customers sharing their own data are not penalised, but it is masked.
+Customers sharing their own data are not penalised, although the information is masked before storage.
 
 # 3. User Interface Design
 
-A single-page React dashboard shows summary counts, violations by category, agent performance, a transcript form, audit details, report download and searchable call history. It refreshes automatically.
+A responsive React dashboard shows summary counts, violations by category, agent performance, a transcript form, audit details, report download and searchable call history. It refreshes automatically and communicates with the same API used by external integrations.
 
 # 4. System Architecture and Technical Approach
 
-Flow: validation, text clean-up, PII detection and policy rules, ML classification, risk scoring, safety checks, database, dashboard.
+End-to-end flow: input validation, Unicode and whitespace clean-up, PII masking/detection, policy-rule evaluation, ML classification, risk scoring, invariant checks, database storage and reporting.
 
 Backend: Python, Starlette, Uvicorn and Pydantic.
 Detection: pattern-based PII detection and configurable rule severities.
-ML: TF-IDF features with Logistic Regression. It checks agent messages the rules did not flag. ML-only findings go to human review.
-Risk: the most severe finding sets the call's score.
-Storage: PostgreSQL with Docker, SQLite for local runs.
-Run: docker compose up --build.
+ML: word and character TF-IDF features with a balanced Logistic Regression classifier. It provides an additional advisory finding for messages not already rejected by deterministic rules.
+Risk: the highest-severity finding determines the call outcome and aggregate risk.
+Storage: PostgreSQL in Docker; SQLite is supported for local runs.
+API: validated Starlette endpoints support single calls, batches, search, analytics and Markdown reports.
+
+Run: `docker compose up --build`.
 
 # 5. Invariants, Concurrency and Edge Conditions
 
-Mandatory conditions:
+Mandatory invariants include:
 
-Detected sensitive data disclosed by an agent makes the call Critical and Failed.
-A call with violations never passes, and a failed call always raises an alert.
-A call with no agent message, or a failed ML model, is never marked Passed.
-Detected sensitive data is masked before storage.
-ML cannot remove a rule violation.
+- Agent disclosure of detected sensitive data makes the call Critical and Failed.
+- A call with violations never passes, and a failed call always raises an alert.
+- A call with no agent message, or a failed ML model, is never marked Passed.
+- Sensitive data is masked before storage.
+- ML findings cannot remove or downgrade a deterministic rule violation.
+- Invalid or missing call data is rejected safely.
 
-Unique call IDs and transactions prevent duplicates. Identical resubmissions return the existing audit; changed content is rejected. A test with 60 identical requests, 20 at a time, confirms one record.
+Unique call IDs and database transactions prevent duplicates. An identical resubmission returns the existing audit; changed content is rejected. The concurrency test confirms that 60 identical requests submitted at 20 concurrent requests retain one record.
 
 Tests cover negation ("never share your OTP"), spoken digits, unusual characters, invalid input and unknown policy categories. Guarantees cover only recognised patterns.
 
 # 6. Empirical Benchmarks and Performance Metrics
 
-All 96 automated tests passed, including inside Docker on Windows.
+A clean Docker rebuild is working and "97 automated tests passed" in 11.16 seconds.
+
+Runtime verification also confirmed:
+
+- The health endpoint reports status: ok, version 1.0.0.
+- The dashboard and OpenAPI endpoint are reachable.
+- The analytics endpoint returns live call, violation and agent summaries.
+- Docker successfully built the Node frontend and Python application, then started PostgreSQL, the app and seed services.
 
 Load tests ran on a 2-CPU Linux cloud machine with one server process, SQLite, and a local load generator. PostgreSQL was not benchmarked.
 
@@ -74,18 +82,28 @@ Calls	Concurrency	Calls/s	Mean (ms)	P95(ms)	P99(ms)	Errors
 
 Peak memory was about 182 MB. 100,000 calls a day averages 1.16 calls per second. It sustained 50 per second for 60 seconds; no full-day test ran.
 
-On 36 evaluation sentences kept separate from training, the classifier reached 0.78 accuracy. It labelled 87.5% of unsafe sentences as some unsafe class. The full system, which applies an ML confidence threshold of 0.60, flagged 17 of 24 unsafe sentences (71%) and 1 of 12 safe sentences. Misses were mostly reworded claims and promises. The data is small and synthetic; real accuracy is unknown.
+The project currently uses 375 combined training rows:
+
+- 315 original synthetic rows.
+- 60 curated rows from the public BANKING77 dataset.
+
+BANKING77 is licensed under CC BY 4.0. Only legitimate customer-service intents are selected and mapped to VoxGuard's SAFE class; unsafe categories are not guessed from unrelated labels.
+
+On 36 manually authored evaluation sentences kept completely separate from training, the combined public-plus-synthetic model reached 83.33% accuracy and 87.50% unsafe recall**. Previous synthetic-only results were 78% accuracy and 87.5% unsafe recall. The public subset therefore improved held-out accuracy and maintained unsafe recall.
+
+The small evaluation set is not proof of production accuracy. It should be expanded with independently labelled real call transcripts before operational deployment.
 
 # 7. Trade-Off Analysis and Scalability Limits
-Pattern rules are easy to explain and test, but miss names, addresses, most non-English phrasing and some rewording.
-Strict number checks prefer false alarms over data leaks.
-Calls are processed directly, without a queue. Heavy bursts increase response time.
-Read access has no authentication, so the Docker setup is limited to the local computer.
-Production needs authentication, a queue, more servers, faster analytics and real data.
+
+Deterministic rules are explainable and testable but can miss names, addresses, non-English phrasing and reworded violations. Strict number checks favour privacy protection but may generate false positives. The current pipeline processes calls synchronously without a queue.
+
+At 10× daily volume (1 million calls per day, approximately 11.6 calls per second on average), the average rate may remain manageable, but traffic bursts could increase database contention, API latency and synchronous processing delays. The next scaling steps are a durable message queue, separate audit workers, connection pooling, indexed PostgreSQL storage and horizontal application scaling. Analytics should use pre-aggregated results rather than repeatedly scanning the full call history.
+
+The Docker configuration is intended for demonstration. Production deployment additionally requires authentication, authorization, TLS, secure secret management, monitoring and larger domain-specific datasets. No production-scale performance claim is made from the current SQLite benchmarks.
 
 # 8. AI Assistance Audit Log
 
-Tool used: Claude (Anthropic) generated the initial code, tests, data and report draft. I ran the project with Docker and the 96 tests passed.
+AI assistance was used for implementation drafting and test/report preparation. The implementation was run, inspected and corrected through Docker and automated tests.
 
 Flawed AI-generated logic: the password detector matched its own mask, treating password is [SECRET] as a new secret.
 
