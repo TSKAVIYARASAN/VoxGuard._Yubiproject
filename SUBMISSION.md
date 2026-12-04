@@ -8,7 +8,7 @@ Institution & Roll Identifier: CEG, Anna University | 2023103518
 
 GitHub Repository Link: https://github.com/TSKAVIYARASAN/VoxGuard._Yubiproject
 
-Target Commit Hash: 5feff74f3fb4deed76ad28fd99b830a1f918cbdf
+Target Commit Hash: 164c2cd5e17dc8daf6375e274ed370cec4ff4b12
 
 
 # 1. Problem Definition
@@ -110,6 +110,6 @@ AI assistance was used for implementation drafting and test/report preparation. 
 
 Flawed AI-generated logic: the password detector matched its own mask, treating password is [SECRET] as a new secret.
 
-Diagnosis: during Claude's testing, the input "Your password is Sunshine@9" failed because the safety check found what looked like unmasked data.
+Diagnosis: during Claude's testing, the input "Your password is 1234" failed because the safety check found what looked like unmasked data.
 
 Fix: Claude changed the pattern to skip mask labels and added a test confirming that masking twice changes nothing.
