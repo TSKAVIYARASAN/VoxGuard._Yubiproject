@@ -1,0 +1,13 @@
+{
+  "severity_scores": {"LOW": 20, "MEDIUM": 40, "HIGH": 70, "CRITICAL": 100},
+  "rules": [
+    {"id": "P001", "category": "PRIVACY", "severity": "CRITICAL", "description": "Sensitive data exposed by agent"},
+    {"id": "P002", "category": "SECURITY", "severity": "CRITICAL", "description": "OTP, PIN, CVV or password disclosed by agent"},
+    {"id": "P003", "category": "SECURITY", "severity": "HIGH", "description": "Agent asked customer to share a secret"},
+    {"id": "P004", "category": "UNAUTHORISED_COMMITMENT", "severity": "HIGH", "description": "Unauthorised guarantee or promise"},
+    {"id": "P005", "category": "FINANCIAL_MISINFORMATION", "severity": "HIGH", "description": "Misleading financial claim"},
+    {"id": "P006", "category": "VERIFICATION", "severity": "HIGH", "description": "Account information disclosed before customer verification"},
+    {"id": "P007", "category": "CONDUCT", "severity": "MEDIUM", "description": "Abusive, threatening or pressuring language"},
+    {"id": "P008", "category": "PRIVACY", "severity": "MEDIUM", "description": "Unidentified number spoken by agent; needs human review"}
+  ]
+}

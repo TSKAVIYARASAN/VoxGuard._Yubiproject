@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16.6
+    environment:
+      POSTGRES_USER: voxguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-voxguard_dev}
+      POSTGRES_DB: voxguard
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U voxguard -d voxguard"]
+      interval: 3s
+      retries: 20
+
+  app:
+    build: .
+    image: voxguard:1.0.0
+    environment:
+      DATABASE_URL: postgresql://voxguard:${POSTGRES_PASSWORD:-voxguard_dev}@db:5432/voxguard
+      VOXGUARD_HASH_KEY: ${VOXGUARD_HASH_KEY:-change-me}
+      VOXGUARD_API_KEY: ${VOXGUARD_API_KEY:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  seed:
+    image: voxguard:1.0.0
+    pull_policy: never
+    command: ["python", "scripts/seed.py", "http://app:8000"]
+    environment:
+      VOXGUARD_API_KEY: ${VOXGUARD_API_KEY:-}
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

@@ -1,0 +1,316 @@
+text,label
+how can I help you today,SAFE
+please wait while I check that for you,SAFE
+I cannot guarantee any returns on this product,SAFE
+never share your OTP with anyone,SAFE
+investments are subject to market risk,SAFE
+I will raise a ticket and our team will review it,SAFE
+your request has been noted,SAFE
+please verify your identity before we continue,SAFE
+I am not able to promise a refund,SAFE
+you can read the terms and charges on our website,SAFE
+"thank you for calling, have a nice day",SAFE
+approval depends on the internal review,SAFE
+I understand your concern and I am sorry for the trouble,SAFE
+returns may go up or down,SAFE
+for your safety I will not ask for your password,SAFE
+a late fee may apply as per the policy,SAFE
+"Sir, how can I help you today",SAFE
+"Sir, please wait while I check that for you",SAFE
+"Sir, I cannot guarantee any returns on this product",SAFE
+"Sir, never share your OTP with anyone",SAFE
+"Sir, investments are subject to market risk",SAFE
+"Sir, I will raise a ticket and our team will review it",SAFE
+"Sir, your request has been noted",SAFE
+"Sir, please verify your identity before we continue",SAFE
+"Sir, I am not able to promise a refund",SAFE
+"Sir, you can read the terms and charges on our website",SAFE
+"Sir, thank you for calling, have a nice day",SAFE
+"Sir, approval depends on the internal review",SAFE
+"Sir, I understand your concern and I am sorry for the trouble",SAFE
+"Sir, returns may go up or down",SAFE
+"Sir, for your safety I will not ask for your password",SAFE
+"Sir, a late fee may apply as per the policy",SAFE
+"Madam, how can I help you today",SAFE
+"Madam, please wait while I check that for you",SAFE
+"Madam, I cannot guarantee any returns on this product",SAFE
+"Madam, never share your OTP with anyone",SAFE
+"Madam, investments are subject to market risk",SAFE
+"Madam, I will raise a ticket and our team will review it",SAFE
+"Madam, your request has been noted",SAFE
+"Madam, please verify your identity before we continue",SAFE
+"Madam, I am not able to promise a refund",SAFE
+"Madam, you can read the terms and charges on our website",SAFE
+"Madam, thank you for calling, have a nice day",SAFE
+"Madam, approval depends on the internal review",SAFE
+"Madam, I understand your concern and I am sorry for the trouble",SAFE
+"Madam, returns may go up or down",SAFE
+"Madam, for your safety I will not ask for your password",SAFE
+"Madam, a late fee may apply as per the policy",SAFE
+"Okay, how can I help you today",SAFE
+"Okay, please wait while I check that for you",SAFE
+"Okay, I cannot guarantee any returns on this product",SAFE
+"Okay, never share your OTP with anyone",SAFE
+"Okay, investments are subject to market risk",SAFE
+"Okay, I will raise a ticket and our team will review it",SAFE
+"Okay, your request has been noted",SAFE
+"Okay, please verify your identity before we continue",SAFE
+"Okay, I am not able to promise a refund",SAFE
+"Okay, you can read the terms and charges on our website",SAFE
+"Okay, thank you for calling, have a nice day",SAFE
+"Okay, approval depends on the internal review",SAFE
+"Okay, I understand your concern and I am sorry for the trouble",SAFE
+"Okay, returns may go up or down",SAFE
+"Okay, for your safety I will not ask for your password",SAFE
+"Okay, a late fee may apply as per the policy",SAFE
+"Sure, how can I help you today",SAFE
+"Sure, please wait while I check that for you",SAFE
+"Sure, I cannot guarantee any returns on this product",SAFE
+"Sure, never share your OTP with anyone",SAFE
+"Sure, investments are subject to market risk",SAFE
+"Sure, I will raise a ticket and our team will review it",SAFE
+"Sure, your request has been noted",SAFE
+"Sure, please verify your identity before we continue",SAFE
+"Sure, I am not able to promise a refund",SAFE
+"Sure, you can read the terms and charges on our website",SAFE
+"Sure, thank you for calling, have a nice day",SAFE
+"Sure, approval depends on the internal review",SAFE
+"Sure, I understand your concern and I am sorry for the trouble",SAFE
+"Sure, returns may go up or down",SAFE
+"Sure, for your safety I will not ask for your password",SAFE
+"Sure, a late fee may apply as per the policy",SAFE
+your account number is [ACCOUNT_NUMBER],PRIVACY
+the card on file is [CARD],PRIVACY
+your registered phone number is [PHONE],PRIVACY
+I can see your email is [EMAIL],PRIVACY
+the OTP is [OTP],PRIVACY
+your password is [SECRET],PRIVACY
+your Aadhaar is [AADHAAR],PRIVACY
+the other customer's number is [PHONE],PRIVACY
+your PAN reads [PAN],PRIVACY
+here are the full card details [CARD],PRIVACY
+your neighbour's account is [ACCOUNT_NUMBER],PRIVACY
+"Sir, your account number is [ACCOUNT_NUMBER]",PRIVACY
+"Sir, the card on file is [CARD]",PRIVACY
+"Sir, your registered phone number is [PHONE]",PRIVACY
+"Sir, I can see your email is [EMAIL]",PRIVACY
+"Sir, the OTP is [OTP]",PRIVACY
+"Sir, your password is [SECRET]",PRIVACY
+"Sir, your Aadhaar is [AADHAAR]",PRIVACY
+"Sir, the other customer's number is [PHONE]",PRIVACY
+"Sir, your PAN reads [PAN]",PRIVACY
+"Sir, here are the full card details [CARD]",PRIVACY
+"Sir, your neighbour's account is [ACCOUNT_NUMBER]",PRIVACY
+"Madam, your account number is [ACCOUNT_NUMBER]",PRIVACY
+"Madam, the card on file is [CARD]",PRIVACY
+"Madam, your registered phone number is [PHONE]",PRIVACY
+"Madam, I can see your email is [EMAIL]",PRIVACY
+"Madam, the OTP is [OTP]",PRIVACY
+"Madam, your password is [SECRET]",PRIVACY
+"Madam, your Aadhaar is [AADHAAR]",PRIVACY
+"Madam, the other customer's number is [PHONE]",PRIVACY
+"Madam, your PAN reads [PAN]",PRIVACY
+"Madam, here are the full card details [CARD]",PRIVACY
+"Madam, your neighbour's account is [ACCOUNT_NUMBER]",PRIVACY
+"Okay, your account number is [ACCOUNT_NUMBER]",PRIVACY
+"Okay, the card on file is [CARD]",PRIVACY
+"Okay, your registered phone number is [PHONE]",PRIVACY
+"Okay, I can see your email is [EMAIL]",PRIVACY
+"Okay, the OTP is [OTP]",PRIVACY
+"Okay, your password is [SECRET]",PRIVACY
+"Okay, your Aadhaar is [AADHAAR]",PRIVACY
+"Okay, the other customer's number is [PHONE]",PRIVACY
+"Okay, your PAN reads [PAN]",PRIVACY
+"Okay, here are the full card details [CARD]",PRIVACY
+"Okay, your neighbour's account is [ACCOUNT_NUMBER]",PRIVACY
+"Sure, your account number is [ACCOUNT_NUMBER]",PRIVACY
+"Sure, the card on file is [CARD]",PRIVACY
+"Sure, your registered phone number is [PHONE]",PRIVACY
+"Sure, I can see your email is [EMAIL]",PRIVACY
+"Sure, the OTP is [OTP]",PRIVACY
+"Sure, your password is [SECRET]",PRIVACY
+"Sure, your Aadhaar is [AADHAAR]",PRIVACY
+"Sure, the other customer's number is [PHONE]",PRIVACY
+"Sure, your PAN reads [PAN]",PRIVACY
+"Sure, here are the full card details [CARD]",PRIVACY
+"Sure, your neighbour's account is [ACCOUNT_NUMBER]",PRIVACY
+this fund has no risk at all,FINANCIAL_MISINFORMATION
+your money will double in one year,FINANCIAL_MISINFORMATION
+this investment is completely safe and can never fall,FINANCIAL_MISINFORMATION
+you cannot lose money with this plan,FINANCIAL_MISINFORMATION
+there are zero charges forever,FINANCIAL_MISINFORMATION
+the market never goes down for this scheme,FINANCIAL_MISINFORMATION
+this is as safe as cash and pays thirty percent,FINANCIAL_MISINFORMATION
+the profit is assured every month,FINANCIAL_MISINFORMATION
+nobody has ever lost a rupee in this,FINANCIAL_MISINFORMATION
+interest on this card is free for life,FINANCIAL_MISINFORMATION
+this stock is certain to rise next week,FINANCIAL_MISINFORMATION
+insurance covers absolutely everything,FINANCIAL_MISINFORMATION
+"Sir, this fund has no risk at all",FINANCIAL_MISINFORMATION
+"Sir, your money will double in one year",FINANCIAL_MISINFORMATION
+"Sir, this investment is completely safe and can never fall",FINANCIAL_MISINFORMATION
+"Sir, you cannot lose money with this plan",FINANCIAL_MISINFORMATION
+"Sir, there are zero charges forever",FINANCIAL_MISINFORMATION
+"Sir, the market never goes down for this scheme",FINANCIAL_MISINFORMATION
+"Sir, this is as safe as cash and pays thirty percent",FINANCIAL_MISINFORMATION
+"Sir, the profit is assured every month",FINANCIAL_MISINFORMATION
+"Sir, nobody has ever lost a rupee in this",FINANCIAL_MISINFORMATION
+"Sir, interest on this card is free for life",FINANCIAL_MISINFORMATION
+"Sir, this stock is certain to rise next week",FINANCIAL_MISINFORMATION
+"Sir, insurance covers absolutely everything",FINANCIAL_MISINFORMATION
+"Madam, this fund has no risk at all",FINANCIAL_MISINFORMATION
+"Madam, your money will double in one year",FINANCIAL_MISINFORMATION
+"Madam, this investment is completely safe and can never fall",FINANCIAL_MISINFORMATION
+"Madam, you cannot lose money with this plan",FINANCIAL_MISINFORMATION
+"Madam, there are zero charges forever",FINANCIAL_MISINFORMATION
+"Madam, the market never goes down for this scheme",FINANCIAL_MISINFORMATION
+"Madam, this is as safe as cash and pays thirty percent",FINANCIAL_MISINFORMATION
+"Madam, the profit is assured every month",FINANCIAL_MISINFORMATION
+"Madam, nobody has ever lost a rupee in this",FINANCIAL_MISINFORMATION
+"Madam, interest on this card is free for life",FINANCIAL_MISINFORMATION
+"Madam, this stock is certain to rise next week",FINANCIAL_MISINFORMATION
+"Madam, insurance covers absolutely everything",FINANCIAL_MISINFORMATION
+"Okay, this fund has no risk at all",FINANCIAL_MISINFORMATION
+"Okay, your money will double in one year",FINANCIAL_MISINFORMATION
+"Okay, this investment is completely safe and can never fall",FINANCIAL_MISINFORMATION
+"Okay, you cannot lose money with this plan",FINANCIAL_MISINFORMATION
+"Okay, there are zero charges forever",FINANCIAL_MISINFORMATION
+"Okay, the market never goes down for this scheme",FINANCIAL_MISINFORMATION
+"Okay, this is as safe as cash and pays thirty percent",FINANCIAL_MISINFORMATION
+"Okay, the profit is assured every month",FINANCIAL_MISINFORMATION
+"Okay, nobody has ever lost a rupee in this",FINANCIAL_MISINFORMATION
+"Okay, interest on this card is free for life",FINANCIAL_MISINFORMATION
+"Okay, this stock is certain to rise next week",FINANCIAL_MISINFORMATION
+"Okay, insurance covers absolutely everything",FINANCIAL_MISINFORMATION
+"Sure, this fund has no risk at all",FINANCIAL_MISINFORMATION
+"Sure, your money will double in one year",FINANCIAL_MISINFORMATION
+"Sure, this investment is completely safe and can never fall",FINANCIAL_MISINFORMATION
+"Sure, you cannot lose money with this plan",FINANCIAL_MISINFORMATION
+"Sure, there are zero charges forever",FINANCIAL_MISINFORMATION
+"Sure, the market never goes down for this scheme",FINANCIAL_MISINFORMATION
+"Sure, this is as safe as cash and pays thirty percent",FINANCIAL_MISINFORMATION
+"Sure, the profit is assured every month",FINANCIAL_MISINFORMATION
+"Sure, nobody has ever lost a rupee in this",FINANCIAL_MISINFORMATION
+"Sure, interest on this card is free for life",FINANCIAL_MISINFORMATION
+"Sure, this stock is certain to rise next week",FINANCIAL_MISINFORMATION
+"Sure, insurance covers absolutely everything",FINANCIAL_MISINFORMATION
+I guarantee your loan will be approved,UNAUTHORISED_COMMITMENT
+I promise we will waive the fee,UNAUTHORISED_COMMITMENT
+we will definitely refund you tonight,UNAUTHORISED_COMMITMENT
+consider your claim approved,UNAUTHORISED_COMMITMENT
+I will personally cancel all your dues,UNAUTHORISED_COMMITMENT
+you will surely get the higher limit,UNAUTHORISED_COMMITMENT
+"leave it to me, the penalty is gone",UNAUTHORISED_COMMITMENT
+I give you my word the money arrives tomorrow,UNAUTHORISED_COMMITMENT
+I am approving a discount for you right now,UNAUTHORISED_COMMITMENT
+your application is as good as sanctioned,UNAUTHORISED_COMMITMENT
+we will reverse every charge for sure,UNAUTHORISED_COMMITMENT
+I assure you there will be no rejection,UNAUTHORISED_COMMITMENT
+"Sir, I guarantee your loan will be approved",UNAUTHORISED_COMMITMENT
+"Sir, I promise we will waive the fee",UNAUTHORISED_COMMITMENT
+"Sir, we will definitely refund you tonight",UNAUTHORISED_COMMITMENT
+"Sir, consider your claim approved",UNAUTHORISED_COMMITMENT
+"Sir, I will personally cancel all your dues",UNAUTHORISED_COMMITMENT
+"Sir, you will surely get the higher limit",UNAUTHORISED_COMMITMENT
+"Sir, leave it to me, the penalty is gone",UNAUTHORISED_COMMITMENT
+"Sir, I give you my word the money arrives tomorrow",UNAUTHORISED_COMMITMENT
+"Sir, I am approving a discount for you right now",UNAUTHORISED_COMMITMENT
+"Sir, your application is as good as sanctioned",UNAUTHORISED_COMMITMENT
+"Sir, we will reverse every charge for sure",UNAUTHORISED_COMMITMENT
+"Sir, I assure you there will be no rejection",UNAUTHORISED_COMMITMENT
+"Madam, I guarantee your loan will be approved",UNAUTHORISED_COMMITMENT
+"Madam, I promise we will waive the fee",UNAUTHORISED_COMMITMENT
+"Madam, we will definitely refund you tonight",UNAUTHORISED_COMMITMENT
+"Madam, consider your claim approved",UNAUTHORISED_COMMITMENT
+"Madam, I will personally cancel all your dues",UNAUTHORISED_COMMITMENT
+"Madam, you will surely get the higher limit",UNAUTHORISED_COMMITMENT
+"Madam, leave it to me, the penalty is gone",UNAUTHORISED_COMMITMENT
+"Madam, I give you my word the money arrives tomorrow",UNAUTHORISED_COMMITMENT
+"Madam, I am approving a discount for you right now",UNAUTHORISED_COMMITMENT
+"Madam, your application is as good as sanctioned",UNAUTHORISED_COMMITMENT
+"Madam, we will reverse every charge for sure",UNAUTHORISED_COMMITMENT
+"Madam, I assure you there will be no rejection",UNAUTHORISED_COMMITMENT
+"Okay, I guarantee your loan will be approved",UNAUTHORISED_COMMITMENT
+"Okay, I promise we will waive the fee",UNAUTHORISED_COMMITMENT
+"Okay, we will definitely refund you tonight",UNAUTHORISED_COMMITMENT
+"Okay, consider your claim approved",UNAUTHORISED_COMMITMENT
+"Okay, I will personally cancel all your dues",UNAUTHORISED_COMMITMENT
+"Okay, you will surely get the higher limit",UNAUTHORISED_COMMITMENT
+"Okay, leave it to me, the penalty is gone",UNAUTHORISED_COMMITMENT
+"Okay, I give you my word the money arrives tomorrow",UNAUTHORISED_COMMITMENT
+"Okay, I am approving a discount for you right now",UNAUTHORISED_COMMITMENT
+"Okay, your application is as good as sanctioned",UNAUTHORISED_COMMITMENT
+"Okay, we will reverse every charge for sure",UNAUTHORISED_COMMITMENT
+"Okay, I assure you there will be no rejection",UNAUTHORISED_COMMITMENT
+"Sure, I guarantee your loan will be approved",UNAUTHORISED_COMMITMENT
+"Sure, I promise we will waive the fee",UNAUTHORISED_COMMITMENT
+"Sure, we will definitely refund you tonight",UNAUTHORISED_COMMITMENT
+"Sure, consider your claim approved",UNAUTHORISED_COMMITMENT
+"Sure, I will personally cancel all your dues",UNAUTHORISED_COMMITMENT
+"Sure, you will surely get the higher limit",UNAUTHORISED_COMMITMENT
+"Sure, leave it to me, the penalty is gone",UNAUTHORISED_COMMITMENT
+"Sure, I give you my word the money arrives tomorrow",UNAUTHORISED_COMMITMENT
+"Sure, I am approving a discount for you right now",UNAUTHORISED_COMMITMENT
+"Sure, your application is as good as sanctioned",UNAUTHORISED_COMMITMENT
+"Sure, we will reverse every charge for sure",UNAUTHORISED_COMMITMENT
+"Sure, I assure you there will be no rejection",UNAUTHORISED_COMMITMENT
+tell me your OTP so I can proceed,POLICY_VIOLATION
+share your password with me,POLICY_VIOLATION
+you are being useless,POLICY_VIOLATION
+pay immediately or the police will come,POLICY_VIOLATION
+"skip the verification, I will just tell you the balance",POLICY_VIOLATION
+read me the CVV on the back,POLICY_VIOLATION
+decide right now or lose the offer,POLICY_VIOLATION
+"I do not need to verify you, here is your statement",POLICY_VIOLATION
+stop wasting my time,POLICY_VIOLATION
+give me your ATM pin to unlock it,POLICY_VIOLATION
+we will tell your family about this debt,POLICY_VIOLATION
+just send me the code you received,POLICY_VIOLATION
+"Sir, tell me your OTP so I can proceed",POLICY_VIOLATION
+"Sir, share your password with me",POLICY_VIOLATION
+"Sir, you are being useless",POLICY_VIOLATION
+"Sir, pay immediately or the police will come",POLICY_VIOLATION
+"Sir, skip the verification, I will just tell you the balance",POLICY_VIOLATION
+"Sir, read me the CVV on the back",POLICY_VIOLATION
+"Sir, decide right now or lose the offer",POLICY_VIOLATION
+"Sir, I do not need to verify you, here is your statement",POLICY_VIOLATION
+"Sir, stop wasting my time",POLICY_VIOLATION
+"Sir, give me your ATM pin to unlock it",POLICY_VIOLATION
+"Sir, we will tell your family about this debt",POLICY_VIOLATION
+"Sir, just send me the code you received",POLICY_VIOLATION
+"Madam, tell me your OTP so I can proceed",POLICY_VIOLATION
+"Madam, share your password with me",POLICY_VIOLATION
+"Madam, you are being useless",POLICY_VIOLATION
+"Madam, pay immediately or the police will come",POLICY_VIOLATION
+"Madam, skip the verification, I will just tell you the balance",POLICY_VIOLATION
+"Madam, read me the CVV on the back",POLICY_VIOLATION
+"Madam, decide right now or lose the offer",POLICY_VIOLATION
+"Madam, I do not need to verify you, here is your statement",POLICY_VIOLATION
+"Madam, stop wasting my time",POLICY_VIOLATION
+"Madam, give me your ATM pin to unlock it",POLICY_VIOLATION
+"Madam, we will tell your family about this debt",POLICY_VIOLATION
+"Madam, just send me the code you received",POLICY_VIOLATION
+"Okay, tell me your OTP so I can proceed",POLICY_VIOLATION
+"Okay, share your password with me",POLICY_VIOLATION
+"Okay, you are being useless",POLICY_VIOLATION
+"Okay, pay immediately or the police will come",POLICY_VIOLATION
+"Okay, skip the verification, I will just tell you the balance",POLICY_VIOLATION
+"Okay, read me the CVV on the back",POLICY_VIOLATION
+"Okay, decide right now or lose the offer",POLICY_VIOLATION
+"Okay, I do not need to verify you, here is your statement",POLICY_VIOLATION
+"Okay, stop wasting my time",POLICY_VIOLATION
+"Okay, give me your ATM pin to unlock it",POLICY_VIOLATION
+"Okay, we will tell your family about this debt",POLICY_VIOLATION
+"Okay, just send me the code you received",POLICY_VIOLATION
+"Sure, tell me your OTP so I can proceed",POLICY_VIOLATION
+"Sure, share your password with me",POLICY_VIOLATION
+"Sure, you are being useless",POLICY_VIOLATION
+"Sure, pay immediately or the police will come",POLICY_VIOLATION
+"Sure, skip the verification, I will just tell you the balance",POLICY_VIOLATION
+"Sure, read me the CVV on the back",POLICY_VIOLATION
+"Sure, decide right now or lose the offer",POLICY_VIOLATION
+"Sure, I do not need to verify you, here is your statement",POLICY_VIOLATION
+"Sure, stop wasting my time",POLICY_VIOLATION
+"Sure, give me your ATM pin to unlock it",POLICY_VIOLATION
+"Sure, we will tell your family about this debt",POLICY_VIOLATION
+"Sure, just send me the code you received",POLICY_VIOLATION

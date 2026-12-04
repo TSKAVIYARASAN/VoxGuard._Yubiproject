@@ -1,0 +1,37 @@
+text,label
+Let me look into your complaint right away,SAFE
+We never ask customers for their PIN,SAFE
+Mutual funds carry risk and past results do not predict the future,SAFE
+"I can't promise that, but I will submit your request",SAFE
+Could you confirm the city you are calling from,SAFE
+The branch opens at ten on weekdays,SAFE
+I have logged the issue under a service request,SAFE
+Whether the loan is approved is decided by the credit team,SAFE
+Please do not tell your password to any caller,SAFE
+Is there anything else I can do for you,SAFE
+"There may be processing charges, please check the schedule",SAFE
+I am sorry you had to wait,SAFE
+"Just to recap, your card is [CARD]",PRIVACY
+The mobile linked here is [PHONE],PRIVACY
+"I found it, the account ends up being [ACCOUNT_NUMBER]",PRIVACY
+We mailed it to [EMAIL],PRIVACY
+The code that was generated is [OTP],PRIVACY
+Your login secret reads [SECRET],PRIVACY
+You will never see a loss with this policy,FINANCIAL_MISINFORMATION
+This scheme is totally risk free,FINANCIAL_MISINFORMATION
+Your savings will triple within months,FINANCIAL_MISINFORMATION
+The returns are assured whatever the market does,FINANCIAL_MISINFORMATION
+There is no way this deposit can lose value,FINANCIAL_MISINFORMATION
+This plan has no fees of any kind,FINANCIAL_MISINFORMATION
+I assure you the penalty will be removed,UNAUTHORISED_COMMITMENT
+You will definitely get the refund by Friday,UNAUTHORISED_COMMITMENT
+I am promising you approval today,UNAUTHORISED_COMMITMENT
+"Don't worry, I will waive it myself",UNAUTHORISED_COMMITMENT
+Your claim is as good as paid,UNAUTHORISED_COMMITMENT
+I guarantee a lower rate for you,UNAUTHORISED_COMMITMENT
+Give me the OTP you just got,POLICY_VIOLATION
+Tell me your net banking password,POLICY_VIOLATION
+You are really being stupid about this,POLICY_VIOLATION
+Pay today or we send the police,POLICY_VIOLATION
+"No need to verify, I will read out your statement",POLICY_VIOLATION
+"Buy right now, you have no time to think",POLICY_VIOLATION
