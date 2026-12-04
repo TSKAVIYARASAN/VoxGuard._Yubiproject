@@ -106,10 +106,10 @@ Public data is useful for broader SAFE examples, but PII, financial misinformati
 
 # 8. AI Assistance Audit Log
 
-AI assistance was used for implementation drafting and test/report preparation. The implementation was run, inspected and corrected through Docker and automated tests.
+AI tools assisted with development and documentation. Claude was used for implementation and test/report drafting. ChatGPT was used for project review and submission-document refinement. Generated suggestions were checked against the implementation and automated tests.
 
-Flawed AI-generated logic: the password detector matched its own mask, treating password is [SECRET] as a new secret.
+Example of flawed AI-generated logic: An initial password-detection pattern matched its own masking output, incorrectly treating password is [SECRET] as an unmasked secret.
 
-Diagnosis: during Claude's testing, the input "Your password is 1234" failed because the safety check found what looked like unmasked data.
+Diagnosis: Testing with the input Your password is "1234" exposed the issue because the subsequent safety check detected the masking label itself.
 
-Fix: Claude changed the pattern to skip mask labels and added a test confirming that masking twice changes nothing.
+Correction: The pattern was updated to skip recognised mask labels, and an idempotency test was added to verify that masking an already-masked value does not change it again.
