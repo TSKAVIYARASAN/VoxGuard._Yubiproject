@@ -8,7 +8,7 @@ Institution & Roll Identifier: CEG, Anna University | 2023103518
 
 GitHub Repository Link: https://github.com/TSKAVIYARASAN/VoxGuard._Yubiproject
 
-Target Commit Hash: 1d8d89bcb8f6c16211ca6954ae15b801d88ec901
+Target Commit Hash: 6bb54d319a1a211bea3a25cd31c97c9da792e14c
 
 
 # 1. Problem Definition
@@ -20,7 +20,7 @@ AI voice agents may expose sensitive customer information, request confidential 
 VoxGuard combines rules, machine learning (ML), invariant checks and stored audit records. 
 
 Example: an agent tells an unverified customer, "Your account number is 123456789 and your balance is ₹50,000."
- 
+
 VoxGuard detects the exposure, records privacy (Critical) and verification (High) violations, marks the call Failed, raises an alert, masks data before storage, recommends escalation and offers a report. Customers sharing their own data are not penalised, but it is masked.
 
 # 3. User Interface Design
