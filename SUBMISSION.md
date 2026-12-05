@@ -8,7 +8,7 @@ Institution & Roll Identifier: CEG, Anna University | 2023103518
 
 GitHub Repository Link: https://github.com/TSKAVIYARASAN/VoxGuard._Yubiproject
 
-Target Commit Hash: 164c2cd5e17dc8daf6375e274ed370cec4ff4b12
+Target Commit Hash: 1d8d89bcb8f6c16211ca6954ae15b801d88ec901
 
 
 # 1. Problem Definition
@@ -17,17 +17,11 @@ AI voice agents may expose sensitive customer information, request confidential 
 
 # 2. Solution Approach with Use Case
 
-VoxGuard combines fixed rules, machine learning (ML), independent invariants and immutable audit records.
+VoxGuard combines rules, machine learning (ML), invariant checks and stored audit records. 
 
-Example: an unverified customer asks for an account balance. The agent replies, "Your account number is 123456789 and your balance is ₹50,000." VoxGuard:
-
-Detects the exposed account number and balance.
-Records a privacy violation (Critical) and a verification violation (High).
-Marks the call Failed and raises an alert.
-Masks the data before storing it.
-Recommends escalation and offers a report.
-
-Customers sharing their own data are not penalised, although the information is masked before storage.
+Example: an agent tells an unverified customer, "Your account number is 123456789 and your balance is ₹50,000."
+ 
+VoxGuard detects the exposure, records privacy (Critical) and verification (High) violations, marks the call Failed, raises an alert, masks data before storage, recommends escalation and offers a report. Customers sharing their own data are not penalised, but it is masked.
 
 # 3. User Interface Design
 
@@ -35,14 +29,14 @@ A responsive React dashboard shows summary counts, violations by category, agent
 
 # 4. System Architecture and Technical Approach
 
-End-to-end flow: input validation, Unicode and whitespace clean-up, PII masking/detection, policy-rule evaluation, ML classification, risk scoring, invariant checks, database storage and reporting.
+Flow: validation, Unicode/whitespace clean-up, PII detection and masking, policy rules, ML, risk scoring, invariant checks, storage, reporting.
 
-Backend: Python, Starlette, Uvicorn and Pydantic.
-Detection: pattern-based PII detection and configurable rule severities.
-ML: word and character TF-IDF features with a balanced Logistic Regression classifier. It provides an additional advisory finding for messages not already rejected by deterministic rules.
-Risk: the highest-severity finding determines the call outcome and aggregate risk.
-Storage: PostgreSQL in Docker; SQLite is supported for local runs.
-API: validated Starlette endpoints support single calls, batches, search, analytics and Markdown reports.
+Backend: Python, Starlette, Uvicorn, Pydantic.
+Detection: PII patterns; configurable rule severities.
+ML: word and character TF-IDF with balanced Logistic Regression; adds advisory findings for agent messages rules did not flag.
+Risk: highest severity sets the score.
+Storage: PostgreSQL (Docker) or SQLite (local).
+API: single calls, batches, search, analytics, Markdown reports.
 
 Run: `docker compose up --build`.
 
@@ -50,29 +44,20 @@ Run: `docker compose up --build`.
 
 Mandatory invariants include:
 
-- Agent disclosure of detected sensitive data makes the call Critical and Failed.
-- A call with violations never passes, and a failed call always raises an alert.
-- A call with no agent message, or a failed ML model, is never marked Passed.
-- Sensitive data is masked before storage.
-- ML findings cannot remove or downgrade a deterministic rule violation.
-- Invalid or missing call data is rejected safely.
+-Detected sensitive data disclosed by an agent makes the call Critical and Failed.
+-Calls with violations never pass; failed calls always alert.
+-A call with no agent message, or a failed ML model, never passes.
+-Sensitive data is masked before storage.
+-ML cannot remove or downgrade a rule violation.
+-Invalid or missing data is rejected safely.
 
-Unique call IDs and database transactions prevent duplicates. An identical resubmission returns the existing audit; changed content is rejected. The concurrency test confirms that 60 identical requests submitted at 20 concurrent requests retain one record.
-
-Tests cover negation ("never share your OTP"), spoken digits, unusual characters, invalid input and unknown policy categories. Guarantees cover only recognised patterns.
+Unique call IDs and transactions prevent duplicates. Identical resubmissions return the existing audit; changed content is rejected. A test with 60 identical requests, 20 concurrent, retains one record. Tests also cover negation ("never share your OTP"), spoken digits, unusual characters, invalid input and unknown policy categories. Guarantees cover only recognised patterns.
 
 # 6. Empirical Benchmarks and Performance Metrics
 
-A clean Docker rebuild is working and "97 automated tests passed" in 11.16 seconds.
+After a clean Docker rebuild, 97 tests passed in 11.16 seconds. Frontend and application built; PostgreSQL, app and seed services started. Health (ok, version 1.0.0), dashboard, OpenAPI and live analytics were verified.
 
-Runtime verification also confirmed:
-
-- The health endpoint reports status: ok, version 1.0.0.
-- The dashboard and OpenAPI endpoint are reachable.
-- The analytics endpoint returns live call, violation and agent summaries.
-- Docker successfully built the Node frontend and Python application, then started PostgreSQL, the app and seed services.
-
-Load tests ran on a 2-CPU Linux cloud machine with one server process, SQLite, and a local load generator. PostgreSQL was not benchmarked.
+Load tests (earlier version, before BANKING77): 2-CPU Linux cloud machine, one server process, SQLite, local load generator. PostgreSQL was not benchmarked.
 
 | Calls        | Concurrency | Calls/s | Mean (ms) | P95 (ms) | P99 (ms) | Errors |
 |--------------|------------:|-------:|----------:|---------:|---------:|-------:|
@@ -81,28 +66,17 @@ Load tests ran on a 2-CPU Linux cloud machine with one server process, SQLite, a
 | 10,000       |          20 |    307 |        65 |      244 |      854 |      0 |
 | 3,000 at 50/s|          50 |     50 |         4 |        6 |        7 |      0 |
 
-Peak memory was about 182 MB. 100,000 calls a day averages 1.16 calls per second. It sustained 50 per second for 60 seconds; no full-day test ran.
+Peak memory was about 182 MB. 100,000 daily calls average 1.16/s. It sustained 50/s for 60 seconds; no full-day test ran.
 
-The project currently uses 375 combined training rows:
-
-- 315 original synthetic rows.
-- 60 curated rows from the public BANKING77 dataset.
-
-BANKING77 is licensed under CC BY 4.0. Only legitimate customer-service intents are selected and mapped to VoxGuard's SAFE class; unsafe categories are not guessed from unrelated labels.
-
-On 36 manually authored evaluation sentences kept completely separate from training, the combined public-plus-synthetic model reached 83.33% accuracy and 87.50% unsafe recall**. Previous synthetic-only results were 78% accuracy and 87.5% unsafe recall. The public subset therefore improved held-out accuracy and maintained unsafe recall.
-
-The small evaluation set is not proof of production accuracy. It should be expanded with independently labelled real call transcripts before operational deployment.
+Training uses 375 rows: 315 synthetic and 60 curated from PolyAI's BANKING77 (CC BY 4.0). Only legitimate customer-service intents map to SAFE; unsafe labels are not guessed from unrelated categories. On 36 hand-written evaluation sentences excluded from training, accuracy was 83.33% and unsafe recall 87.50%, versus 78% and 87.5% with synthetic data only. This small set does not prove production accuracy; independently labelled real transcripts are needed.
 
 # 7. Trade-Off Analysis and Scalability Limits
 
-Deterministic rules are explainable and testable but can miss names, addresses, non-English phrasing and reworded violations. Strict number checks favour privacy protection but may generate false positives. The current pipeline processes calls synchronously without a queue.
+Rules are explainable and testable but can miss names, addresses, non-English phrasing and rewording. Strict number checks protect privacy but may cause false positives. Processing is synchronous, without a queue.
 
-At 10× daily volume (1 million calls per day, approximately 11.6 calls per second on average), the average rate may remain manageable, but traffic bursts could increase database contention, API latency and synchronous processing delays. The next scaling steps are a durable message queue, separate audit workers, connection pooling, indexed PostgreSQL storage and horizontal application scaling. Analytics should use pre-aggregated results rather than repeatedly scanning the full call history.
+At 10× volume (1 million daily calls, about 11.6/s average), the average may be manageable, but bursts could increase database contention, latency and processing delays. Next steps: durable queue, separate audit workers, connection pooling, indexed PostgreSQL, horizontal scaling and pre-aggregated analytics.
 
-The default Docker setup is intended for local demonstration; production deployment needs authentication, authorization, secrets management, TLS, queue-based burst handling, horizontal scaling and larger real-world datasets.
-
-Public data is useful for broader SAFE examples, but PII, financial misinformation and unauthorised-commitment behaviour require carefully reviewed domain-specific labels
+The Docker setup is for local demonstration. Production needs authentication, authorisation, secrets management, TLS and larger real-world datasets, including reviewed domain-specific labels for PII, financial misinformation and unauthorised promises.
 
 # 8. AI Assistance Audit Log
 
